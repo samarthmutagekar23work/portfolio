@@ -95,7 +95,7 @@ export default function Projects() {
                   initial={{ opacity: 0, y: 60 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-50px" }}
-                  transition={{ duration: 0.65, ease: [0.25, 0.46, 0.45, 0.94] }}
+                  transition={{ duration: 0.65, ease: "easeOut" }}
                   whileHover={{ 
                     y: -8, 
                     boxShadow: "0 24px 48px rgba(59,130,246,0.08)",

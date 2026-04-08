@@ -96,7 +96,7 @@ export default function Connect() {
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
           >
             <div className="section-label mb-4">{"// connect"}</div>
             <h1 className="section-title h-blue mb-4" style={{ cursor: "default" }}>
@@ -122,13 +122,13 @@ export default function Connect() {
               <motion.div
                 key={contact.label}
                 variants={cardVariants}
-                transition={{ duration: 0.45, ease: [0.25, 0.46, 0.45, 0.94] }}
+                transition={{ duration: 0.45, ease: "easeOut" }}
                 whileHover={{
                   y: -10,
                   scale: 1.03,
                   borderColor: "rgba(59,130,246,0.6)",
                   boxShadow: "0 20px 60px rgba(59,130,246,0.12)",
-                  transition: { duration: 0.25, ease: [0.25, 0.46, 0.45, 0.94] },
+                  transition: { duration: 0.25, ease: "easeOut" },
                 }}
                 whileTap={{ scale: 0.97 }}
                 className="contact-square-card"
@@ -171,13 +171,13 @@ export default function Connect() {
               href="/api/resume"
               download="Samarth_Mutagekar_Resume.pdf"
               variants={cardVariants}
-              transition={{ duration: 0.45, ease: [0.25, 0.46, 0.45, 0.94] }}
+              transition={{ duration: 0.45, ease: "easeOut" }}
               whileHover={{
                 y: -10,
                 scale: 1.03,
                 borderColor: "rgba(59,130,246,0.8)",
                 boxShadow: "0 20px 60px rgba(59,130,246,0.2)",
-                transition: { duration: 0.25, ease: [0.25, 0.46, 0.45, 0.94] },
+                transition: { duration: 0.25, ease: "easeOut" },
               }}
               whileTap={{ scale: 0.97 }}
               className="contact-square-card resume-square-card"
@@ -225,7 +225,7 @@ export default function Connect() {
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
           >
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
               <div>

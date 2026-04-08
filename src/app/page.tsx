@@ -89,7 +89,7 @@ export default function Home() {
                           opacity: 1, 
                           y: 0, 
                           filter: "blur(0px)",
-                          transition: { duration: 0.75, ease: [0.25, 0.46, 0.45, 0.94] }
+                          transition: { duration: 0.75, ease: "easeOut" }
                         }
                       }}
                       className={`block h-blue ${word.size === "small" ? "hero-heading hero-heading-small" : "hero-heading hero-heading-large"}`}
@@ -180,7 +180,7 @@ export default function Home() {
                   initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-50px" }}
-                  transition={{ duration: 0.55, delay: index * 0.08, ease: [0.25, 0.46, 0.45, 0.94] }}
+                  transition={{ duration: 0.55, delay: index * 0.08, ease: "easeOut" }}
                   whileHover={{ y: -4, borderColor: "var(--border-hover)" }}
                 >
                   <h3 className="font-mono text-[10px] text-muted tracking-[0.15em] uppercase mb-4">

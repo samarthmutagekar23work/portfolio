@@ -64,7 +64,7 @@ const rowVariants = {
   show: { 
     opacity: 1, 
     x: 0, 
-    transition: { duration: 0.45, ease: [0.25, 0.46, 0.45, 0.94] } 
+    transition: { duration: 0.45, ease: "easeOut" } 
   },
 };
 
@@ -76,7 +76,7 @@ export default function About() {
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
           >
             <div className="section-label mb-4">{"// about me"}</div>
             <h1 className="section-title h-blue" style={{ cursor: "default" }}>
@@ -92,7 +92,7 @@ export default function About() {
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] }}
+            transition={{ duration: 0.7, ease: "easeOut" }}
             whileHover={{
               borderColor: "rgba(59,130,246,0.35)",
               boxShadow: "0 0 60px rgba(59,130,246,0.06)",
