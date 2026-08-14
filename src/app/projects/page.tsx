@@ -1,189 +1,163 @@
-"use client";
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import ProjectCard, { type Project } from '@/components/ProjectCard'
 
-import { motion } from "framer-motion";
-import { ScrollReveal } from "@/components/ScrollReveal";
-import { ExternalLink } from "lucide-react";
+export const metadata: Metadata = {
+  title: 'Projects | Samarth Mutagekar',
+}
 
-const GitHubIcon = () => (
-  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-  </svg>
-);
+const GITHUB_URL = 'https://github.com/samarthmutagekar23work'
 
-const projects = [
+const projects: Project[] = [
   {
-    badge: "01 · CI/CD",
-    status: undefined,
-    title: "Automated CI/CD Pipeline on AWS — Jenkins & Docker",
-    icons: ["github", "docker", "aws", "jenkins"],
-    description: "Designed and implemented a full CI/CD pipeline using Jenkins on AWS EC2. GitHub webhooks trigger automated builds on every code push. Applications are containerized via Docker for consistent, reproducible deployments across environments. Build status notifications configured through Mailtrap. Built to demonstrate automation pipelines, DevOps workflows, and modern deployment.",
-    tags: ["Jenkins", "Docker", "AWS EC2", "GitHub Webhooks", "CI/CD", "Mailtrap"],
+    num: '01',
+    label: 'Go · DevOps',
+    title: 'Go Web App — DevOps Deployment',
+    description:
+      'A simple web application written in Golang using the net/http package, containerized and pushed through a complete DevOps deployment pipeline.',
+    tags: ['Go', 'Docker', 'CI/CD', 'Web'],
+    github: `${GITHUB_URL}/go-web-app-devops-project`,
   },
   {
-    badge: "02 · Cloud",
-    status: undefined,
-    title: "AWS Cloud Infrastructure Deployment",
-    icons: ["aws"],
-    description: "Deployed and managed production-grade applications on AWS cloud. Launched and configured EC2 instances, implemented IAM roles with least-privilege access, configured security groups, and used S3 for scalable storage and resource management. Focus on security, availability, and clean architecture.",
-    tags: ["AWS", "EC2", "IAM", "S3", "Security Groups", "Cloud Architecture"],
+    num: '02',
+    label: 'AWS · IaC',
+    title: 'AWS IAM User Management with Terraform',
+    description:
+      'Terraform mini-project that automates AWS IAM user provisioning with least-privilege access policies, all managed as version-controlled code.',
+    tags: ['AWS', 'IAM', 'Terraform', 'IaC'],
+    github: `${GITHUB_URL}/IAM-USER-MANAGEMENT-PROJECT`,
   },
   {
-    badge: "03 · IaC",
-    status: undefined,
-    title: "Terraform-Based AWS Infrastructure Automation",
-    icons: ["terraform", "aws"],
-    description: "Automated provisioning of AWS infrastructure using Terraform — Infrastructure as Code at its core. Defined and managed EC2 instances, VPC, subnets, and security groups through declarative HCL config files. Enables consistent, version-controlled, and fully reproducible infrastructure deployments.",
-    tags: ["Terraform", "AWS", "EC2", "VPC", "IaC", "HCL", "Automation"],
+    num: '03',
+    label: 'AWS · S3',
+    title: 'Static Site Hosting on S3 + CloudFront',
+    description:
+      'Fully automated static website hosting using AWS S3 and CloudFront, provisioned end-to-end with Terraform for a fast, globally distributed site.',
+    tags: ['AWS', 'S3', 'CloudFront', 'Terraform'],
+    github: `${GITHUB_URL}/Hosting-website-using-aws-s3-and-cloudfront-using-terraform`,
   },
   {
-    badge: "04 · Monitoring",
-    status: "active",
-    title: "Automated VM Health Monitoring System — Ansible",
-    icons: ["ansible", "aws", "linux"],
-    description: "Fully automated infrastructure monitoring across multiple AWS EC2 instances with zero manual intervention. Ansible Dynamic Inventory auto-discovers running instances via SSH. Collects CPU, memory, and disk metrics, generates structured HTML reports, and sends email alerts. Includes automated SSH key setup and instance tagging for a fully scalable, zero-touch monitoring pipeline.",
-    tags: ["Ansible", "AWS EC2", "Linux", "Shell Scripting", "Dynamic Inventory", "SSH"],
+    num: '04',
+    label: 'IaC · Cloud',
+    title: 'Terraform Projects',
+    description:
+      'A growing collection of Infrastructure as Code modules and exercises covering core AWS services with reusable, declarative HCL configurations.',
+    tags: ['Terraform', 'IaC', 'AWS'],
+    github: `${GITHUB_URL}/terraform_projects`,
   },
-];
+  {
+    num: '05',
+    label: 'Kubernetes',
+    title: 'Deploy 2048 Game on Kubernetes',
+    description:
+      'Containerized the classic 2048 game and deployed it on a Kubernetes cluster, exposing the service for external access via load balancer.',
+    tags: ['Kubernetes', 'Docker', 'Deployment'],
+    github: `${GITHUB_URL}/deploy-2048-game-using-k8s`,
+  },
+  {
+    num: '06',
+    label: 'CI/CD',
+    title: 'GitHub Actions CI/CD',
+    description:
+      'Automated build, test, and deploy workflows with GitHub Actions to keep every push shipped safely and consistently.',
+    tags: ['GitHub Actions', 'CI/CD', 'Automation'],
+    github: `${GITHUB_URL}/GIthub-Actions-project`,
+  },
+  {
+    num: '07',
+    label: 'AI · DevOps',
+    title: 'GenAI DevOps Assistant',
+    description:
+      'An intelligent assistant powered by AI that helps with DevOps, code explanations, and interview prep — right from your terminal.',
+    tags: ['GenAI', 'DevOps', 'AI', 'Automation'],
+    github: `${GITHUB_URL}/GenAI-Assistant-devops`,
+  },
+  {
+    num: '08',
+    label: 'Full-Stack',
+    title: 'Zomato Clone with CI/CD',
+    description:
+      'A full-stack Zomato clone wired up with a complete CI/CD pipeline for automated builds, testing, and deployments.',
+    tags: ['TypeScript', 'CI/CD', 'Docker', 'Full-Stack'],
+    github: `${GITHUB_URL}/zomato_clone_ci-cd`,
+  },
+  {
+    num: '09',
+    label: 'Next.js',
+    title: 'Portfolio Website',
+    description:
+      'This very site — a dark, animated personal portfolio built with Next.js, Tailwind, and Framer Motion.',
+    tags: ['Next.js', 'React', 'TypeScript'],
+    github: `${GITHUB_URL}/portfolio`,
+  },
+  {
+    num: '10',
+    label: 'AWS · EC2',
+    title: 'Node.js App on AWS EC2',
+    description:
+      'Deployed a Node.js application on AWS EC2 with Nginx reverse proxy and process management for a production-ready setup.',
+    tags: ['Node.js', 'AWS', 'EC2', 'Deployment'],
+    github: `${GITHUB_URL}/Deploying-a-Node-Js-Application-on-AWS-EC2`,
+  },
+  {
+    num: '11',
+    label: 'Terraform',
+    title: 'Terraform AWS Automation',
+    description:
+      'Terraform configurations for provisioning and managing AWS infrastructure with clean, repeatable automation.',
+    tags: ['Terraform', 'AWS', 'IaC'],
+    github: `${GITHUB_URL}/Terraform`,
+  },
+]
 
-const iconMap: Record<string, string> = {
-  github: "github",
-  docker: "docker",
-  aws: "amazonwebservices",
-  jenkins: "jenkins",
-  terraform: "terraform",
-  linux: "linux",
-  ansible: "ansible",
-};
-
-export default function Projects() {
+export default function ProjectsPage() {
   return (
-    <div className="min-h-screen pt-14">
-      <section className="py-20">
-        <div className="max-w-[1100px] mx-auto px-6">
-          <ScrollReveal>
-            <div className="section-label mb-4">{"// projects"}</div>
-            <h1 className="section-title h-blue mb-4" style={{ cursor: "default" }}>Things I&apos;ve built.</h1>
-            <p className="section-sub">Real-world DevOps, cloud, and automation — built to solve actual problems.</p>
-          </ScrollReveal>
-        </div>
-      </section>
-
-      <section className="pb-10">
-        <div className="max-w-[1100px] mx-auto px-6">
-          <ScrollReveal>
-            <motion.a
-              href="https://github.com/samarthmutagekar23work"
+    <div className="min-h-screen pt-16 pb-20">
+      <div className="max-w-[1100px] mx-auto px-6">
+        <div className="mb-16">
+          <div className="section-label mb-4">// projects</div>
+          <h1 className="section-title mb-4">Things I&apos;ve built.</h1>
+          <p className="section-sub max-w-xl">
+            Real-world DevOps, cloud, and automation — built to solve actual problems.
+          </p>
+          <div className="mt-6">
+            <a
+              href={GITHUB_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-outline inline-flex gap-2 items-center"
-              whileHover={{ scale: 1.02, borderColor: "var(--blue)" }}
+              className="btn-ghost"
             >
-              <GitHubIcon />
-              See all my projects on GitHub ↗
-            </motion.a>
-          </ScrollReveal>
-        </div>
-      </section>
-
-      <section className="pb-20">
-        <div className="max-w-[1100px] mx-auto px-6">
-          <div className="space-y-6">
-            {projects.map((project, index) => (
-              <ScrollReveal key={index} delay={index * 0.12}>
-                <motion.div
-                  className="project-card"
-                  initial={{ opacity: 0, y: 60 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-50px" }}
-                  transition={{ duration: 0.65, ease: "easeOut" }}
-                  whileHover={{ 
-                    y: -8, 
-                    boxShadow: "0 24px 48px rgba(59,130,246,0.08)",
-                    borderColor: "rgba(59,130,246,0.4)"
-                  }}
-                  whileTap={{ scale: 0.99 }}
-                >
-                  <div className="flex items-start justify-between mb-4 flex-wrap gap-4">
-                    <div className="flex items-center gap-4">
-                      <span className="project-badge font-mono">{project.badge}</span>
-                      {project.status === "active" && (
-                        <span className="active-badge">
-                          <span className="active-dot" />
-                          Active
-                        </span>
-                      )}
-                    </div>
-                    <div className="flex gap-2">
-                      {project.icons.map((icon) => (
-                        <span key={icon} className="skill-pill text-xs py-1 px-3">
-                          <img
-                            src={`https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${iconMap[icon]}/${iconMap[icon]}-original.svg`}
-                            alt={icon}
-                            className="w-3 h-3"
-                          />
-                          {icon.charAt(0).toUpperCase() + icon.slice(1)}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <h3 className="text-[22px] font-semibold mb-4 h-blue" style={{ fontFamily: "var(--font-inter), system-ui, sans-serif" }}>
-                    {project.title}
-                  </h3>
-
-                  <p className="text-[15px] text-muted-foreground leading-relaxed mb-6" style={{ lineHeight: 1.75 }}>
-                    {project.description}
-                  </p>
-
-                  <div className="flex flex-wrap gap-2 mb-6">
-                    {project.tags.map((tag) => (
-                      <span key={tag} className="concept-badge">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-
-                  <a
-                    href="https://github.com/samarthmutagekar23work"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-sm font-mono text-muted hover:text-blue-500 transition-colors"
-                  >
-                    <ExternalLink className="w-3 h-3" />
-                    View on GitHub
-                  </a>
-                </motion.div>
-              </ScrollReveal>
-            ))}
+              My GitHub ↗
+            </a>
           </div>
         </div>
-      </section>
 
-      <section className="pb-20">
-        <div className="max-w-[1100px] mx-auto px-6">
-          <motion.div
-            className="large-card text-center"
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-          >
-            <h2 className="section-title mb-4 h-blue" style={{ cursor: "default" }}>Want to see more?</h2>
-            <p className="section-sub mx-auto mb-6">All projects and experiments live on GitHub.</p>
-            <motion.a
-              href="https://github.com/samarthmutagekar23work"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary inline-flex items-center gap-2"
-              whileHover={{ y: -2, scale: 1.01 }}
-              whileTap={{ scale: 0.97 }}
-            >
-              <GitHubIcon />
-              View GitHub Profile ↗
-            </motion.a>
-          </motion.div>
+        <div className="grid md:grid-cols-2 gap-6">
+          {projects.map((p, i) => (
+            <ProjectCard key={p.github} project={p} index={i} />
+          ))}
         </div>
-      </section>
+
+        <div className="mt-20 pt-12 border-t border-[var(--border)] text-center">
+          <h2 className="section-title mb-4">Want to see more?</h2>
+          <p className="section-sub mb-6">
+            All projects and experiments live on GitHub.
+          </p>
+          <a
+            href={GITHUB_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary"
+            style={{ textDecoration: 'none' }}
+          >
+            View GitHub Profile ↗
+          </a>
+        </div>
+
+        <div className="mt-16">
+          <Link href="/" className="btn-ghost">← Back home</Link>
+        </div>
+      </div>
     </div>
-  );
+  )
 }

@@ -1,71 +1,54 @@
-import type { Metadata } from "next";
-import { Inter, Geist_Mono } from "next/font/google";
-import { Navbar } from "@/components/Navbar";
-import { ThemeProvider } from "@/components/ThemeProvider";
-import { BackgroundCanvas } from "@/components/BackgroundCanvas";
-import { HireMeProvider } from "@/components/HireMeContext";
-import PageTransition from "@/components/PageTransition";
-import fs from 'fs'
-import path from 'path'
-import "./globals.css";
+import type { Metadata } from 'next'
+import { Inter, JetBrains_Mono, Space_Grotesk, IBM_Plex_Mono } from 'next/font/google'
+import { ThemeProvider } from 'next-themes'
+import CanvasBackground from '@/components/CanvasBackground'
+import AudioProvider from '@/components/AudioProvider'
+import Navbar from '@/components/Navbar'
+import PageTransition from '@/components/PageTransition'
+import './globals.css'
 
-const inter = Inter({ 
-  subsets: ['latin'], 
+const inter = Inter({
+  subsets: ['latin'],
   variable: '--font-inter',
-  display: 'swap',
-});
+})
 
-const mono = Geist_Mono({ 
-  subsets: ['latin'], 
+const jetbrains = JetBrains_Mono({
+  subsets: ['latin'],
   variable: '--font-mono',
-  display: 'swap',
-});
+  weight: ['400', '500', '700'],
+})
 
-const resumePath = path.join(process.cwd(), 'public', 'resume.pdf')
-const resumeExists = fs.existsSync(resumePath)
-if (resumeExists) {
-  console.log(`✅ resume.pdf found (${fs.statSync(resumePath).size} bytes)`)
-} else {
-  console.log(`❌ MISSING: public/resume.pdf — download will fail!`)
-}
+const spaceGrotesk = Space_Grotesk({
+  subsets: ['latin'],
+  variable: '--font-space-grotesk',
+})
+
+const plexMono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  variable: '--font-plex-mono',
+  weight: ['400', '500'],
+})
 
 export const metadata: Metadata = {
-  title: "Samarth Mutagekar | DevOps & Cloud",
-  description: "DevOps & Cloud Enthusiast - Code, build, deploy, repeat. Automation at the core.",
-};
+  title: 'Samarth Mutagekar | DevOps & Cloud',
+  description: 'DevOps & Cloud Enthusiast - Code, build, deploy, repeat. Automation at the core.',
+  icons: { icon: '/favicon.ico' },
+}
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${jetbrains.variable} ${spaceGrotesk.variable} ${plexMono.variable}`}>
       <body className="antialiased min-h-screen flex flex-col">
-        <ThemeProvider>
-          <HireMeProvider>
-            <BackgroundCanvas />
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
+          <AudioProvider>
+            <CanvasBackground />
             <Navbar />
             <main className="flex-1 relative" style={{ zIndex: 1 }}>
-              <PageTransition>
-                {children}
-              </PageTransition>
+              <PageTransition>{children}</PageTransition>
             </main>
-            <footer className="py-8 border-t" style={{ 
-              borderColor: "var(--border)",
-              position: "relative",
-              zIndex: 1 
-            }}>
-              <div className="max-w-[1100px] mx-auto px-6">
-                <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-                  <p className="font-mono text-[11px] text-muted tracking-[0.1em]">Samarth Mutagekar</p>
-                  <p className="font-mono text-[11px] text-muted tracking-[0.1em]">© 2026 · v1.0.0</p>
-                </div>
-              </div>
-            </footer>
-          </HireMeProvider>
+          </AudioProvider>
         </ThemeProvider>
       </body>
     </html>
-  );
+  )
 }
